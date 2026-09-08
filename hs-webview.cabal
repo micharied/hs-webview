@@ -1,6 +1,6 @@
 cabal-version:      3.6
 name:               hs-webview
-version:            0.2.0.0
+version:            0.2.1.0
 license:            MIT
 license-file:       LICENSE
 tested-with:        GHC ==9.10.3
@@ -15,7 +15,7 @@ category:           GUI
 maintainer:         Micha Riedlinger <kontakt@micha-riedlinger.de>
 bug-reports:        https://github.com/micharied/hs-webview/issues
 author:             Micha Riedlinger
-extra-source-files: README.md, LICENSE
+extra-source-files: README.md, LICENSE, js/*.js
 extra-doc-files:   CHANGELOG.md
 
 source-repository head
@@ -29,11 +29,13 @@ library
                         WebView.Raw,
                         WebView.Raw.Safe,
                         WebView.Raw.Unsafe
-  other-modules:        WebView.Internal
+  other-modules:        WebView.Internal,
+                        WebView.Internal.EmbedJS
   hs-source-dirs:       src
   default-language:     Haskell2010
   build-depends:        base >=4.14 && <5,
                         hs-bindgen-runtime,
+                        template-haskell,
                         text >=1.2
   ghc-options:          -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
   cxx-sources:          cbits/webview.cc

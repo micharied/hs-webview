@@ -9,7 +9,7 @@ import qualified Data.Text.Lazy as LT
 import Web.Scotty (ScottyM, get, html, redirect, scotty)
 
 import WebView
-import WebView.Extras (enableReloadShortcuts)
+import WebView.Extras (enableReloadShortcuts, enableFindInPage)
 import qualified Data.Time as Time
 import Web.Scotty.Trans (liftIO)
 
@@ -21,6 +21,7 @@ main = do
     _ <- setTitle wv "hs-webview demo"
     _ <- setSize wv 640 400 HintNone
     _ <- enableReloadShortcuts wv
+    _ <- enableFindInPage wv
     _ <- navigate wv (T.pack helloOneUrl)
     _ <- run wv
     pure ()

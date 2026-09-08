@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1.0] - 2026-09-08
+
+### Added
+
+- `enableFindInPage` in `WebView.Extras`: a Cmd/Ctrl+F find-in-page overlay
+  (highlighting, next/prev, escape to close) that persists across
+  navigations, mirroring `enableReloadShortcuts`.
+
+### Changed
+
+- Injected JS for `WebView.Extras` now lives in real `.js` files under `js/`
+  and is embedded at compile time via Template Haskell, instead of being
+  written inline as Haskell string literals.
+
 ## [0.2.0.0] - 2026-06-02
 
 ### Changed
