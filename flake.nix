@@ -68,7 +68,10 @@
                   (
                     (hself.callCabal2nix "hs-webview" hsWebviewSrc { }).overrideAttrs (oldAttrs: {
                       dontWrapQtApps = true;
-                      buildInputs = oldAttrs.buildInputs ++ final.lib.optional final.stdenv.isDarwin final.apple-sdk;
+                      buildInputs =
+                        oldAttrs.buildInputs
+                        ++ final.lib.optional final.stdenv.isDarwin final.apple-sdk
+                        ++ final.lib.optional final.stdenv.isLinux final.libpsl;
                     })
                   );
             }
