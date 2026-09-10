@@ -71,7 +71,20 @@
                       buildInputs =
                         oldAttrs.buildInputs
                         ++ final.lib.optional final.stdenv.isDarwin final.apple-sdk
-                        ++ final.lib.optional final.stdenv.isLinux final.libpsl;
+                        ++ final.lib.optionals final.stdenv.isLinux (
+                          # libsoup-3.0.pc only lists these as Requires.private, so
+                          # nixpkgs' libsoup_3 doesn't propagate them to consumers;
+                          # Cabal's static pkg-config resolution needs them anyway.
+                          with final;
+                          [
+                            libpsl
+                            libsysprof-capture
+                            sqlite
+                            brotli
+                            zlib
+                            nghttp2
+                          ]
+                        );
                     })
                   );
             }
