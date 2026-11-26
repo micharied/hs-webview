@@ -70,8 +70,8 @@
                       dontWrapQtApps = true;
                       buildInputs =
                         oldAttrs.buildInputs
-                        ++ final.lib.optional final.stdenv.isDarwin final.apple-sdk
-                        ++ final.lib.optionals final.stdenv.isLinux (
+                        ++ final.lib.optional final.stdenv.hostPlatform.isDarwin final.apple-sdk
+                        ++ final.lib.optionals final.stdenv.hostPlatform.isLinux (
                           # libsoup-3.0.pc only lists these as Requires.private, so
                           # nixpkgs' libsoup_3 doesn't propagate them to consumers;
                           # Cabal's static pkg-config resolution needs them anyway.
