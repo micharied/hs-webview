@@ -114,11 +114,11 @@
     "webview": {
       "flake": false,
       "locked": {
-        "lastModified": 1768915445,
-        "narHash": "sha256-V8sZUnwJBXdbrsmTekzVlKrgJg2CGQwtN+pqR1KyjIc=",
+        "lastModified": 1795791237,
+        "narHash": "sha256-dogiopGZpHQhqoioPb3bGC/keaPr/UOa2jccHZyuPAg=",
         "owner": "micharied",
         "repo": "webview",
-        "rev": "787e7ca799faccf7777bb9bb53c537686c0b9b3c",
+        "rev": "d0095024861324d3bc356fd9f1842294f368fa77",
         "type": "github"
       },
       "original": {

@@ -26,11 +26,11 @@ library
   exposed-modules:      WebView,
                         WebView.Error,
                         WebView.Extras,
+                        WebView.Internal,
+                        WebView.Internal.EmbedJS,
                         WebView.Raw,
                         WebView.Raw.Safe,
                         WebView.Raw.Unsafe
-  other-modules:        WebView.Internal,
-                        WebView.Internal.EmbedJS
   hs-source-dirs:       src
   default-language:     Haskell2010
   build-depends:        base >=4.14 && <5,
