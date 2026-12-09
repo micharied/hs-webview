@@ -59,7 +59,31 @@
         in
         {
           haskellPackages = prev.haskellPackages.extend (
-            hself: hsuper: {
+            hself: hsuper:
+            let
+              inherit (final.haskell.lib.compose) doJailbreak;
+            in
+            {
+              # These hs-bindgen deps have QuickCheck bounds that exclude the
+              # version in nixpkgs (2.16); lift the bounds so they build
+              # against it.
+              # TODO: Remove each jailbreak once the package's released
+              # bounds allow the QuickCheck version in nixpkgs.
+              fin = doJailbreak hsuper.fin;
+              skew-list = doJailbreak hsuper.skew-list;
+              vec = doJailbreak hsuper.vec;
+              doxygen-parser = doJailbreak hsuper.doxygen-parser;
+              debruijn = doJailbreak hsuper.debruijn;
+
+              # Cabal needs `pkg-config --static` to succeed even when linking
+              # dynamically (haskell/cabal#8455), i.e. every Requires.private
+              # module of gtk+-3.0 / webkit2gtk-4.1 must be found. nixpkgs'
+              # generic builder handles this by propagating the closure of the
+              # pkgconfig-depends. The full closure (~370 packages) yields so
+              # many --extra-{include,lib}-dirs that Cabal's gcc probe fails
+              # with "Argument list too long", hence
+              # __onlyPropagateKnownPkgConfigModules. That drops packages
+              # without meta.pkgConfigModules, so those are added by hand below.
               hs-webview =
                 final.haskell.lib.compose.overrideCabal
                   (drv: {
@@ -72,17 +96,12 @@
                         oldAttrs.buildInputs
                         ++ final.lib.optional final.stdenv.hostPlatform.isDarwin final.apple-sdk
                         ++ final.lib.optionals final.stdenv.hostPlatform.isLinux (
-                          # libsoup-3.0.pc only lists these as Requires.private, so
-                          # nixpkgs' libsoup_3 doesn't propagate them to consumers;
-                          # Cabal's static pkg-config resolution needs them anyway.
                           with final;
                           [
-                            libpsl
-                            libsysprof-capture
-                            sqlite
-                            brotli
-                            zlib
-                            nghttp2
+                            libpsl # libsoup-3.0
+                            nghttp2 # libsoup-3.0
+                            libidn2 # libpsl
+                            libxtst # atspi-2
                           ]
                         );
                     })

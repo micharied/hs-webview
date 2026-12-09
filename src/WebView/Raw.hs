@@ -51,7 +51,21 @@ import qualified HsBindgen.Runtime.Support as BG
 import qualified HsBindgen.Runtime.Support.CompatHasField as BG.CompatHasField
 import Prelude ((<*>), (>>), Eq, IO, Int, Ord, Read, Show, fmap, pure, type (~))
 
-{-| __C declaration:__ @enum webview_error_t@
+{-| Error codes returned to callers of the API.
+
+    The following codes are commonly used in the library:
+
+    * @WEBVIEW_ERROR_OK@
+
+    * @WEBVIEW_ERROR_UNSPECIFIED@
+
+    * @WEBVIEW_ERROR_INVALID_ARGUMENT@
+
+    * @WEBVIEW_ERROR_INVALID_STATE@
+
+    With the exception of @WEBVIEW_ERROR_OK@ which is normally expected, the other common codes do not normally need to be handled specifically. Refer to specific functions regarding handling of other codes.
+
+    __C declaration:__ @enum webview_error_t@
 
     __defined at:__ @errors.h 45:9@
 
@@ -61,7 +75,7 @@ newtype Webview_error_t = Webview_error_t
   { unwrapWebview_error_t :: BG.CInt
   }
   deriving stock (Eq, BG.Generic, Ord)
-  deriving newtype (BG.HasFFIType)
+  deriving newtype (BG.Bitfield, BG.HasFFIType)
 
 instance Marshal.StaticSize Webview_error_t where
 
@@ -159,7 +173,9 @@ instance HasCField.HasCField Webview_error_t "unwrapWebview_error_t" where
 
   offset# = \_ -> \_ -> 0
 
-{-| __C declaration:__ @WEBVIEW_ERROR_MISSING_DEPENDENCY@
+{-| Missing dependency.
+
+    __C declaration:__ @WEBVIEW_ERROR_MISSING_DEPENDENCY@
 
     __defined at:__ @errors.h 47:3@
 
@@ -168,7 +184,9 @@ instance HasCField.HasCField Webview_error_t "unwrapWebview_error_t" where
 pattern WEBVIEW_ERROR_MISSING_DEPENDENCY :: Webview_error_t
 pattern WEBVIEW_ERROR_MISSING_DEPENDENCY = Webview_error_t (-5)
 
-{-| __C declaration:__ @WEBVIEW_ERROR_CANCELED@
+{-| Operation canceled.
+
+    __C declaration:__ @WEBVIEW_ERROR_CANCELED@
 
     __defined at:__ @errors.h 49:3@
 
@@ -177,7 +195,9 @@ pattern WEBVIEW_ERROR_MISSING_DEPENDENCY = Webview_error_t (-5)
 pattern WEBVIEW_ERROR_CANCELED :: Webview_error_t
 pattern WEBVIEW_ERROR_CANCELED = Webview_error_t (-4)
 
-{-| __C declaration:__ @WEBVIEW_ERROR_INVALID_STATE@
+{-| Invalid state detected.
+
+    __C declaration:__ @WEBVIEW_ERROR_INVALID_STATE@
 
     __defined at:__ @errors.h 51:3@
 
@@ -186,7 +206,9 @@ pattern WEBVIEW_ERROR_CANCELED = Webview_error_t (-4)
 pattern WEBVIEW_ERROR_INVALID_STATE :: Webview_error_t
 pattern WEBVIEW_ERROR_INVALID_STATE = Webview_error_t (-3)
 
-{-| __C declaration:__ @WEBVIEW_ERROR_INVALID_ARGUMENT@
+{-| One or more invalid arguments have been specified e.g. in a function call.
+
+    __C declaration:__ @WEBVIEW_ERROR_INVALID_ARGUMENT@
 
     __defined at:__ @errors.h 53:3@
 
@@ -195,7 +217,9 @@ pattern WEBVIEW_ERROR_INVALID_STATE = Webview_error_t (-3)
 pattern WEBVIEW_ERROR_INVALID_ARGUMENT :: Webview_error_t
 pattern WEBVIEW_ERROR_INVALID_ARGUMENT = Webview_error_t (-2)
 
-{-| __C declaration:__ @WEBVIEW_ERROR_UNSPECIFIED@
+{-| An unspecified error occurred. A more specific error code may be needed.
+
+    __C declaration:__ @WEBVIEW_ERROR_UNSPECIFIED@
 
     __defined at:__ @errors.h 55:3@
 
@@ -204,7 +228,9 @@ pattern WEBVIEW_ERROR_INVALID_ARGUMENT = Webview_error_t (-2)
 pattern WEBVIEW_ERROR_UNSPECIFIED :: Webview_error_t
 pattern WEBVIEW_ERROR_UNSPECIFIED = Webview_error_t (-1)
 
-{-| __C declaration:__ @WEBVIEW_ERROR_OK@
+{-| OK/Success. Functions that return error codes will typically return this to signify successful operations.
+
+    __C declaration:__ @WEBVIEW_ERROR_OK@
 
     __defined at:__ @errors.h 58:3@
 
@@ -213,7 +239,9 @@ pattern WEBVIEW_ERROR_UNSPECIFIED = Webview_error_t (-1)
 pattern WEBVIEW_ERROR_OK :: Webview_error_t
 pattern WEBVIEW_ERROR_OK = Webview_error_t 0
 
-{-| __C declaration:__ @WEBVIEW_ERROR_DUPLICATE@
+{-| Signifies that something already exists.
+
+    __C declaration:__ @WEBVIEW_ERROR_DUPLICATE@
 
     __defined at:__ @errors.h 60:3@
 
@@ -222,7 +250,9 @@ pattern WEBVIEW_ERROR_OK = Webview_error_t 0
 pattern WEBVIEW_ERROR_DUPLICATE :: Webview_error_t
 pattern WEBVIEW_ERROR_DUPLICATE = Webview_error_t 1
 
-{-| __C declaration:__ @WEBVIEW_ERROR_NOT_FOUND@
+{-| Signifies that something does not exist.
+
+    __C declaration:__ @WEBVIEW_ERROR_NOT_FOUND@
 
     __defined at:__ @errors.h 62:3@
 
@@ -231,7 +261,9 @@ pattern WEBVIEW_ERROR_DUPLICATE = Webview_error_t 1
 pattern WEBVIEW_ERROR_NOT_FOUND :: Webview_error_t
 pattern WEBVIEW_ERROR_NOT_FOUND = Webview_error_t 2
 
-{-| __C declaration:__ @struct webview_version_t@
+{-| Holds the elements of a MAJOR.MINOR.PATCH version number.
+
+    __C declaration:__ @struct webview_version_t@
 
     __defined at:__ @types.h 30:9@
 
@@ -239,21 +271,27 @@ pattern WEBVIEW_ERROR_NOT_FOUND = Webview_error_t 2
 -}
 data Webview_version_t = Webview_version_t
   { webview_version_t_major :: BG.CUInt
-    {- ^ __C declaration:__ @major@
+    {- ^ Major version.
+
+         __C declaration:__ @major@
 
          __defined at:__ @types.h 32:16@
 
          __exported by:__ @webview\/webview.h@
     -}
   , webview_version_t_minor :: BG.CUInt
-    {- ^ __C declaration:__ @minor@
+    {- ^ Minor version.
+
+         __C declaration:__ @minor@
 
          __defined at:__ @types.h 34:16@
 
          __exported by:__ @webview\/webview.h@
     -}
   , webview_version_t_patch :: BG.CUInt
-    {- ^ __C declaration:__ @patch@
+    {- ^ Patch version.
+
+         __C declaration:__ @patch@
 
          __defined at:__ @types.h 36:16@
 
@@ -295,7 +333,9 @@ deriving via Marshal.EquivStorable Webview_version_t instance BG.Storable Webvie
 
 deriving via Struct.IsStructViaReadRaw Webview_version_t instance Struct.IsStruct Webview_version_t
 
-{-| __C declaration:__ @major@
+{-| Major version.
+
+    __C declaration:__ @major@
 
     __defined at:__ @types.h 32:16@
 
@@ -327,7 +367,9 @@ instance HasCField.HasCField Webview_version_t "webview_version_t_major" where
 
   offset# = \_ -> \_ -> 0
 
-{-| __C declaration:__ @minor@
+{-| Minor version.
+
+    __C declaration:__ @minor@
 
     __defined at:__ @types.h 34:16@
 
@@ -359,7 +401,9 @@ instance HasCField.HasCField Webview_version_t "webview_version_t_minor" where
 
   offset# = \_ -> \_ -> 4
 
-{-| __C declaration:__ @patch@
+{-| Patch version.
+
+    __C declaration:__ @patch@
 
     __defined at:__ @types.h 36:16@
 
@@ -391,7 +435,9 @@ instance HasCField.HasCField Webview_version_t "webview_version_t_patch" where
 
   offset# = \_ -> \_ -> 8
 
-{-| __C declaration:__ @struct webview_version_info_t@
+{-| Holds the library's version information.
+
+    __C declaration:__ @struct webview_version_info_t@
 
     __defined at:__ @types.h 40:9@
 
@@ -399,28 +445,36 @@ instance HasCField.HasCField Webview_version_t "webview_version_t_patch" where
 -}
 data Webview_version_info_t = Webview_version_info_t
   { webview_version_info_t_version :: Webview_version_t
-    {- ^ __C declaration:__ @version@
+    {- ^ The elements of the version number.
+
+         __C declaration:__ @version@
 
          __defined at:__ @types.h 42:21@
 
          __exported by:__ @webview\/webview.h@
     -}
   , webview_version_info_t_version_number :: CA.ConstantArray 32 BG.CChar
-    {- ^ __C declaration:__ @version_number@
+    {- ^ SemVer 2.0.0 version number in MAJOR.MINOR.PATCH format.
+
+         __C declaration:__ @version_number@
 
          __defined at:__ @types.h 44:8@
 
          __exported by:__ @webview\/webview.h@
     -}
   , webview_version_info_t_pre_release :: CA.ConstantArray 48 BG.CChar
-    {- ^ __C declaration:__ @pre_release@
+    {- ^ SemVer 2.0.0 pre-release labels prefixed with "-" if specified, otherwise an empty string.
+
+         __C declaration:__ @pre_release@
 
          __defined at:__ @types.h 47:8@
 
          __exported by:__ @webview\/webview.h@
     -}
   , webview_version_info_t_build_metadata :: CA.ConstantArray 48 BG.CChar
-    {- ^ __C declaration:__ @build_metadata@
+    {- ^ SemVer 2.0.0 build metadata prefixed with "+", otherwise an empty string.
+
+         __C declaration:__ @build_metadata@
 
          __defined at:__ @types.h 49:8@
 
@@ -465,7 +519,9 @@ deriving via Marshal.EquivStorable Webview_version_info_t instance BG.Storable W
 
 deriving via Struct.IsStructViaReadRaw Webview_version_info_t instance Struct.IsStruct Webview_version_info_t
 
-{-| __C declaration:__ @version@
+{-| The elements of the version number.
+
+    __C declaration:__ @version@
 
     __defined at:__ @types.h 42:21@
 
@@ -498,7 +554,9 @@ instance HasCField.HasCField Webview_version_info_t "webview_version_info_t_vers
 
   offset# = \_ -> \_ -> 0
 
-{-| __C declaration:__ @version_number@
+{-| SemVer 2.0.0 version number in MAJOR.MINOR.PATCH format.
+
+    __C declaration:__ @version_number@
 
     __defined at:__ @types.h 44:8@
 
@@ -531,7 +589,9 @@ instance HasCField.HasCField Webview_version_info_t "webview_version_info_t_vers
 
   offset# = \_ -> \_ -> 12
 
-{-| __C declaration:__ @pre_release@
+{-| SemVer 2.0.0 pre-release labels prefixed with "-" if specified, otherwise an empty string.
+
+    __C declaration:__ @pre_release@
 
     __defined at:__ @types.h 47:8@
 
@@ -564,7 +624,9 @@ instance HasCField.HasCField Webview_version_info_t "webview_version_info_t_pre_
 
   offset# = \_ -> \_ -> 44
 
-{-| __C declaration:__ @build_metadata@
+{-| SemVer 2.0.0 build metadata prefixed with "+", otherwise an empty string.
+
+    __C declaration:__ @build_metadata@
 
     __defined at:__ @types.h 49:8@
 
@@ -597,7 +659,9 @@ instance HasCField.HasCField Webview_version_info_t "webview_version_info_t_buil
 
   offset# = \_ -> \_ -> 92
 
-{-| __C declaration:__ @webview_t@
+{-| Pointer to a webview instance.
+
+    __C declaration:__ @webview_t@
 
     __defined at:__ @types.h 53:15@
 
@@ -636,7 +700,9 @@ instance HasCField.HasCField Webview_t "unwrapWebview_t" where
 
   offset# = \_ -> \_ -> 0
 
-{-| __C declaration:__ @enum webview_native_handle_kind_t@
+{-| Native handle kind. The actual type depends on the backend.
+
+    __C declaration:__ @enum webview_native_handle_kind_t@
 
     __defined at:__ @types.h 56:9@
 
@@ -646,7 +712,7 @@ newtype Webview_native_handle_kind_t = Webview_native_handle_kind_t
   { unwrapWebview_native_handle_kind_t :: BG.CUInt
   }
   deriving stock (Eq, BG.Generic, Ord)
-  deriving newtype (BG.HasFFIType)
+  deriving newtype (BG.Bitfield, BG.HasFFIType)
 
 instance Marshal.StaticSize Webview_native_handle_kind_t where
 
@@ -743,7 +809,9 @@ instance HasCField.HasCField Webview_native_handle_kind_t "unwrapWebview_native_
 
   offset# = \_ -> \_ -> 0
 
-{-| __C declaration:__ @WEBVIEW_NATIVE_HANDLE_KIND_UI_WINDOW@
+{-| Top-level window. @GtkWindow@ pointer (GTK), @NSWindow@ pointer (Cocoa) or @HWND@ (Win32).
+
+    __C declaration:__ @WEBVIEW_NATIVE_HANDLE_KIND_UI_WINDOW@
 
     __defined at:__ @types.h 59:3@
 
@@ -752,7 +820,9 @@ instance HasCField.HasCField Webview_native_handle_kind_t "unwrapWebview_native_
 pattern WEBVIEW_NATIVE_HANDLE_KIND_UI_WINDOW :: Webview_native_handle_kind_t
 pattern WEBVIEW_NATIVE_HANDLE_KIND_UI_WINDOW = Webview_native_handle_kind_t 0
 
-{-| __C declaration:__ @WEBVIEW_NATIVE_HANDLE_KIND_UI_WIDGET@
+{-| Browser widget. @GtkWidget@ pointer (GTK), @NSView@ pointer (Cocoa) or @HWND@ (Win32).
+
+    __C declaration:__ @WEBVIEW_NATIVE_HANDLE_KIND_UI_WIDGET@
 
     __defined at:__ @types.h 62:3@
 
@@ -761,7 +831,9 @@ pattern WEBVIEW_NATIVE_HANDLE_KIND_UI_WINDOW = Webview_native_handle_kind_t 0
 pattern WEBVIEW_NATIVE_HANDLE_KIND_UI_WIDGET :: Webview_native_handle_kind_t
 pattern WEBVIEW_NATIVE_HANDLE_KIND_UI_WIDGET = Webview_native_handle_kind_t 1
 
-{-| __C declaration:__ @WEBVIEW_NATIVE_HANDLE_KIND_BROWSER_CONTROLLER@
+{-| Browser controller. @WebKitWebView@ pointer (WebKitGTK), @WKWebView@ pointer (Cocoa/WebKit) or @ICoreWebView2Controller@ pointer (Win32/WebView2).
+
+    __C declaration:__ @WEBVIEW_NATIVE_HANDLE_KIND_BROWSER_CONTROLLER@
 
     __defined at:__ @types.h 66:3@
 
@@ -770,7 +842,9 @@ pattern WEBVIEW_NATIVE_HANDLE_KIND_UI_WIDGET = Webview_native_handle_kind_t 1
 pattern WEBVIEW_NATIVE_HANDLE_KIND_BROWSER_CONTROLLER :: Webview_native_handle_kind_t
 pattern WEBVIEW_NATIVE_HANDLE_KIND_BROWSER_CONTROLLER = Webview_native_handle_kind_t 2
 
-{-| __C declaration:__ @enum webview_hint_t@
+{-| Window size hints.
+
+    __C declaration:__ @enum webview_hint_t@
 
     __defined at:__ @types.h 70:9@
 
@@ -780,7 +854,7 @@ newtype Webview_hint_t = Webview_hint_t
   { unwrapWebview_hint_t :: BG.CUInt
   }
   deriving stock (Eq, BG.Generic, Ord)
-  deriving newtype (BG.HasFFIType)
+  deriving newtype (BG.Bitfield, BG.HasFFIType)
 
 instance Marshal.StaticSize Webview_hint_t where
 
@@ -874,7 +948,9 @@ instance HasCField.HasCField Webview_hint_t "unwrapWebview_hint_t" where
 
   offset# = \_ -> \_ -> 0
 
-{-| __C declaration:__ @WEBVIEW_HINT_NONE@
+{-| Width and height are default size.
+
+    __C declaration:__ @WEBVIEW_HINT_NONE@
 
     __defined at:__ @types.h 72:3@
 
@@ -883,7 +959,9 @@ instance HasCField.HasCField Webview_hint_t "unwrapWebview_hint_t" where
 pattern WEBVIEW_HINT_NONE :: Webview_hint_t
 pattern WEBVIEW_HINT_NONE = Webview_hint_t 0
 
-{-| __C declaration:__ @WEBVIEW_HINT_MIN@
+{-| Width and height are minimum bounds.
+
+    __C declaration:__ @WEBVIEW_HINT_MIN@
 
     __defined at:__ @types.h 74:3@
 
@@ -892,7 +970,9 @@ pattern WEBVIEW_HINT_NONE = Webview_hint_t 0
 pattern WEBVIEW_HINT_MIN :: Webview_hint_t
 pattern WEBVIEW_HINT_MIN = Webview_hint_t 1
 
-{-| __C declaration:__ @WEBVIEW_HINT_MAX@
+{-| Width and height are maximum bounds.
+
+    __C declaration:__ @WEBVIEW_HINT_MAX@
 
     __defined at:__ @types.h 76:3@
 
@@ -901,7 +981,9 @@ pattern WEBVIEW_HINT_MIN = Webview_hint_t 1
 pattern WEBVIEW_HINT_MAX :: Webview_hint_t
 pattern WEBVIEW_HINT_MAX = Webview_hint_t 2
 
-{-| __C declaration:__ @WEBVIEW_HINT_FIXED@
+{-| Window size can not be changed by a user.
+
+    __C declaration:__ @WEBVIEW_HINT_FIXED@
 
     __defined at:__ @types.h 78:3@
 
